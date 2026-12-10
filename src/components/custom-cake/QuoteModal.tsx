@@ -9,7 +9,7 @@ import Button from '@/components/common/Button';
 import { DateWheelPicker } from '@/components/common/DateWheelPicker';
 import {
   buildWhatsAppUrl,
-  getWhatsAppPhoneNumber,
+  getCakeWhatsAppPhoneNumber,
   openWhatsAppUrl,
 } from '@/lib/utils/whatsapp';
 import { OtpStep } from '@/components/review/OtpStep';
@@ -230,7 +230,7 @@ export const QuoteModal = ({ isOpen, onClose, onConfirm }: QuoteModalProps) => {
 
       const messageText = await onConfirm(details);
       const whatsappUrl = buildWhatsAppUrl(
-        getWhatsAppPhoneNumber(),
+        getCakeWhatsAppPhoneNumber(),
         messageText
       );
 

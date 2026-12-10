@@ -8,7 +8,7 @@ import { CakeUserDetailsModal } from '@/components/cake/CakeUserDetailsModal';
 import { CakeVisualiserModal } from '@/components/custom-cake/CakeVisualiserModal';
 import {
   buildWhatsAppUrl,
-  getWhatsAppPhoneNumber,
+  getCakeWhatsAppPhoneNumber,
   openWhatsAppUrl,
 } from '@/lib/utils/whatsapp';
 
@@ -127,7 +127,7 @@ export function CakeCustomizationSheet({
       ? `${message}\nReference image: ${imageUrl}`
       : message;
     const whatsappUrl = buildWhatsAppUrl(
-      getWhatsAppPhoneNumber(),
+      getCakeWhatsAppPhoneNumber(),
       finalMessage
     );
     openWhatsAppUrl(whatsappUrl);

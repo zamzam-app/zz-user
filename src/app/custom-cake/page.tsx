@@ -4,7 +4,7 @@ import { useState, useCallback, useRef } from 'react';
 import { useImageUpload } from '@/lib/hooks/useImageUpload';
 import {
   buildWhatsAppUrl,
-  getWhatsAppPhoneNumber,
+  getCakeWhatsAppPhoneNumber,
   openWhatsAppUrl,
 } from '@/lib/utils/whatsapp';
 import { uploadedCakesApi } from '@/lib/services/api/uploaded-cakes.api';
@@ -100,7 +100,7 @@ export default function CreateCakePage() {
       message = `without changing any changes in the existing image(especially preserve ZamZam's branding chips on top of the cake) except the customers request generate a product ready photo`;
     }
 
-    const whatsappUrl = buildWhatsAppUrl(getWhatsAppPhoneNumber(), message);
+    const whatsappUrl = buildWhatsAppUrl(getCakeWhatsAppPhoneNumber(), message);
     openWhatsAppUrl(whatsappUrl);
   };
 
