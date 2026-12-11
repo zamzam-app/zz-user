@@ -73,87 +73,90 @@ export default function LibraryPage() {
 
   return (
     <div className='bg-white min-h-screen pb-28'>
-      {/* Header */}
-      <header className='relative flex items-center justify-center px-6 pt-12 pb-4'>
-        <Link
-          href='/'
-          className='absolute left-6 z-10 text-black! hover:text-[#751414]!'
-        >
-          <ArrowLeftOutlined className='text-xl' />
-        </Link>
+      {/* Sticky header + categories */}
+      <div className='sticky top-0 z-30 bg-white'>
+        {/* Header */}
+        <header className='relative flex items-center justify-center px-6 pt-12 pb-4'>
+          <Link
+            href='/'
+            className='absolute left-6 z-10 text-black! hover:text-[#751414]!'
+          >
+            <ArrowLeftOutlined className='text-xl' />
+          </Link>
 
-        {isSearchOpen ? (
-          <div className='absolute inset-x-0 mx-14 flex items-center gap-2'>
-            <div className='relative flex flex-1 items-center rounded-xl bg-[#F0F2F5] focus-within:ring-2 focus-within:ring-[#923a3a]/30'>
-              <SearchOutlined className='absolute left-4 text-lg text-gray-400 pointer-events-none' />
-              <input
-                ref={searchInputRef}
-                type='search'
-                placeholder='Search cakes by name or description...'
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className='w-full flex-1 py-2.5 pl-11 pr-10 rounded-xl bg-transparent font-["Epilogue"] text-base placeholder:text-gray-500 focus:outline-none'
-                aria-label='Search cakes'
-              />
-              <button
-                type='button'
-                onClick={() => {
-                  setIsSearchOpen(false);
-                  setSearchQuery('');
-                }}
-                className='absolute right-3 p-1.5 rounded-full hover:bg-gray-200 text-gray-500 font-medium'
-                aria-label='Close search'
-              >
-                ✕
-              </button>
+          {isSearchOpen ? (
+            <div className='absolute inset-x-0 mx-14 flex items-center gap-2'>
+              <div className='relative flex flex-1 items-center rounded-xl bg-[#F0F2F5] focus-within:ring-2 focus-within:ring-[#923a3a]/30'>
+                <SearchOutlined className='absolute left-4 text-lg text-gray-400 pointer-events-none' />
+                <input
+                  ref={searchInputRef}
+                  type='search'
+                  placeholder='Search cakes by name or description...'
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className='w-full flex-1 py-2.5 pl-11 pr-10 rounded-xl bg-transparent font-["Epilogue"] text-base placeholder:text-gray-500 focus:outline-none'
+                  aria-label='Search cakes'
+                />
+                <button
+                  type='button'
+                  onClick={() => {
+                    setIsSearchOpen(false);
+                    setSearchQuery('');
+                  }}
+                  className='absolute right-3 p-1.5 rounded-full hover:bg-gray-200 text-gray-500 font-medium'
+                  aria-label='Close search'
+                >
+                  ✕
+                </button>
+              </div>
             </div>
+          ) : (
+            <h1 className="font-['Epilogue'] font-extrabold tracking-tight text-gray-900 text-base sm:text-xl md:text-2xl lg:text-3xl truncate max-w-[70%] text-center translate-y-1 md:translate-y-2">
+              ZamZam Bun Studio
+            </h1>
+          )}
+
+          {!isSearchOpen && (
+            <button
+              type='button'
+              onClick={() => setIsSearchOpen(true)}
+              className='absolute right-6 p-2 rounded-full hover:bg-gray-100 text-gray-700 hover:text-[#751414]'
+              aria-label='Open search'
+            >
+              <SearchOutlined className='text-xl' />
+            </button>
+          )}
+        </header>
+
+        {/* Categories */}
+        {isLoading ? (
+          <div className='flex gap-3 px-6 py-4 overflow-x-auto no-scrollbar'>
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div key={i} className='h-9 w-20 rounded-xl shimmer' />
+            ))}
           </div>
         ) : (
-          <h1 className="font-['Epilogue'] font-extrabold tracking-tight text-gray-900 text-base sm:text-xl md:text-2xl lg:text-3xl truncate max-w-[70%] text-center translate-y-1 md:translate-y-2">
-            ZamZam Bun Studio
-          </h1>
+          <div className='flex gap-3 px-6 py-4 overflow-x-auto no-scrollbar'>
+            {['All', ...categories].map((cat) => {
+              const catId = typeof cat === 'string' ? 'All' : cat._id;
+              const label = typeof cat === 'string' ? cat : cat.name;
+              const isActive = activeCategory === catId;
+
+              return (
+                <button
+                  key={catId}
+                  onClick={() => setActiveCategory(catId)}
+                  className={`px-5 py-2 rounded-xl font-bold text-sm whitespace-nowrap transition-all ${
+                    isActive ? 'bg-[#923a3a] text-white!' : 'bg-[#F0F2F5]'
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
         )}
-
-        {!isSearchOpen && (
-          <button
-            type='button'
-            onClick={() => setIsSearchOpen(true)}
-            className='absolute right-6 p-2 rounded-full hover:bg-gray-100 text-gray-700 hover:text-[#751414]'
-            aria-label='Open search'
-          >
-            <SearchOutlined className='text-xl' />
-          </button>
-        )}
-      </header>
-
-      {/* Categories */}
-      {isLoading ? (
-        <div className='flex gap-3 px-6 py-4 overflow-x-auto no-scrollbar'>
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className='h-9 w-20 rounded-xl shimmer' />
-          ))}
-        </div>
-      ) : (
-        <div className='flex gap-3 px-6 py-4 overflow-x-auto no-scrollbar'>
-          {['All', ...categories].map((cat) => {
-            const catId = typeof cat === 'string' ? 'All' : cat._id;
-            const label = typeof cat === 'string' ? cat : cat.name;
-            const isActive = activeCategory === catId;
-
-            return (
-              <button
-                key={catId}
-                onClick={() => setActiveCategory(catId)}
-                className={`px-5 py-2 rounded-xl font-bold text-sm whitespace-nowrap transition-all ${
-                  isActive ? 'bg-[#923a3a] text-white!' : 'bg-[#F0F2F5]'
-                }`}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
-      )}
+      </div>
 
       {/* Cake Grid */}
       <div className='grid grid-cols-2 gap-4 px-6 mt-4'>
