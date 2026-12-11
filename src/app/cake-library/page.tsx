@@ -67,6 +67,15 @@ export default function LibraryPage() {
       );
     });
 
+  const hasEmptyCategory = categories.some(
+    (cat) =>
+      !products.some((cake) =>
+        cake.categoryList && cake.categoryList.length > 0
+          ? cake.categoryList.includes(cat._id)
+          : cake.category === cat._id
+      )
+  );
+
   const hasActiveFilters =
     searchQuery.trim().length > 0 || activeCategory !== 'All';
   const shouldShowEmptyState = !isLoading && filteredCakes.length === 0;
@@ -136,25 +145,27 @@ export default function LibraryPage() {
             ))}
           </div>
         ) : (
-          <div className='flex gap-3 px-6 py-4 overflow-x-auto no-scrollbar'>
-            {['All', ...categories].map((cat) => {
-              const catId = typeof cat === 'string' ? 'All' : cat._id;
-              const label = typeof cat === 'string' ? cat : cat.name;
-              const isActive = activeCategory === catId;
+          !hasEmptyCategory && (
+            <div className='flex gap-3 px-6 py-4 overflow-x-auto no-scrollbar'>
+              {['All', ...categories].map((cat) => {
+                const catId = typeof cat === 'string' ? 'All' : cat._id;
+                const label = typeof cat === 'string' ? cat : cat.name;
+                const isActive = activeCategory === catId;
 
-              return (
-                <button
-                  key={catId}
-                  onClick={() => setActiveCategory(catId)}
-                  className={`px-5 py-2 rounded-xl font-bold text-sm whitespace-nowrap transition-all ${
-                    isActive ? 'bg-[#923a3a] text-white!' : 'bg-[#F0F2F5]'
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
+                return (
+                  <button
+                    key={catId}
+                    onClick={() => setActiveCategory(catId)}
+                    className={`px-5 py-2 rounded-xl font-bold text-sm whitespace-nowrap transition-all ${
+                      isActive ? 'bg-[#923a3a] text-white!' : 'bg-[#F0F2F5]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          )
         )}
       </div>
 
