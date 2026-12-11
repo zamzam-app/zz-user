@@ -92,7 +92,7 @@ export function CakeDetailSheet({
             }}
             className="w-full py-4 rounded-2xl font-['Epilogue'] font-bold text-lg transition-transform shadow-md bg-[linear-gradient(135deg,#923a3a_0%,#6d2020_100%)] text-white! active:scale-[0.98]"
           >
-            ADD
+            CHOOSE OPTIONS
           </button>
         </div>
       </div>
