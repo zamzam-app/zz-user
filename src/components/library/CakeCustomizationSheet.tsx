@@ -44,7 +44,7 @@ function OptionBox({
       aria-checked={selected}
       onClick={onClick}
       className={`relative flex min-w-0 flex-col items-center justify-center gap-1 rounded-[14px] border-[1.5px] px-3 py-2 leading-none font-['Epilogue'] font-semibold transition-all active:scale-[0.97] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#923a3a]/35 ${
-        large ? 'min-h-[72px] md:min-h-21' : 'min-h-14 md:min-h-16'
+        large ? 'min-h-18 md:min-h-21' : 'min-h-14 md:min-h-16'
       } ${
         selected
           ? 'border-[#6d2020] bg-[linear-gradient(135deg,#923a3a_0%,#6d2020_100%)] text-white! shadow-md'
@@ -143,6 +143,41 @@ export function CakeCustomizationSheet({
     fetchOptions();
   }, [isOpen]);
 
+  // Lock background page scroll while the sheet is open. `position: fixed`
+  // is used (not just overflow: hidden) because iOS Safari ignores
+  // overflow on body for touch scrolling.
+  const isSheetVisible = isOpen && !!cake;
+  useEffect(() => {
+    if (!isSheetVisible) return;
+
+    const scrollY = window.scrollY;
+    const { style } = document.body;
+    const htmlStyle = document.documentElement.style;
+    const prevHtmlOverflow = htmlStyle.overflow;
+    const prev = {
+      position: style.position,
+      top: style.top,
+      width: style.width,
+      overflow: style.overflow,
+    };
+
+    style.position = 'fixed';
+    style.top = `-${scrollY}px`;
+    style.width = '100%';
+    style.overflow = 'hidden';
+    // Also hide the viewport scrollbar (it belongs to <html>)
+    htmlStyle.overflow = 'hidden';
+
+    return () => {
+      style.position = prev.position;
+      style.top = prev.top;
+      style.width = prev.width;
+      style.overflow = prev.overflow;
+      htmlStyle.overflow = prevHtmlOverflow;
+      window.scrollTo(0, scrollY);
+    };
+  }, [isSheetVisible]);
+
   if (!isOpen || !cake) return null;
 
   const imageUrl = cake.images?.[0];
@@ -208,7 +243,7 @@ export function CakeCustomizationSheet({
   return (
     <>
       <div
-        className='fixed inset-0 z-50 flex flex-col justify-end bg-black/60 backdrop-blur-sm transition-all duration-300'
+        className='fixed inset-0 z-50 flex flex-col justify-end overscroll-none bg-black/60 backdrop-blur-sm transition-all duration-300'
         role='dialog'
         aria-modal='true'
         onClick={onClose}
@@ -240,7 +275,7 @@ export function CakeCustomizationSheet({
           )}
 
           {/* Content */}
-          <div className='p-6 overflow-y-auto flex-1 min-h-0 space-y-8 bg-gray-50/50 pb-32 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
+          <div className='p-6 overflow-y-auto overscroll-contain flex-1 min-h-0 space-y-8 bg-gray-50/50 pb-32 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
             {/* Section 1: Choose Weight */}
             {cake.pricing && cake.pricing.length > 0 && (
               <div className='space-y-4'>
