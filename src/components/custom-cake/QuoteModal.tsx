@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from 'react';
 import { Input, message } from 'antd';
+import { CloseOutlined } from '@ant-design/icons';
 import type { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
 import { User, Phone } from 'lucide-react';
@@ -302,6 +303,14 @@ export const QuoteModal = ({ isOpen, onClose, onConfirm }: QuoteModalProps) => {
         className='relative w-full bg-white rounded-t-3xl overflow-hidden shadow-2xl max-h-[70vh] flex flex-col'
         onClick={(e) => e.stopPropagation()}
       >
+        <button
+          type='button'
+          onClick={handleClose}
+          aria-label='Close'
+          className='absolute right-4 top-3 z-10 rounded-full p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700'
+        >
+          <CloseOutlined />
+        </button>
         <div className='shrink-0 pt-3 pb-2 px-5'>
           <div
             className='mx-auto w-10 h-1 rounded-full bg-gray-300'

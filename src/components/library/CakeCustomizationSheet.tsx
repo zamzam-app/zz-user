@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { CheckOutlined, StarOutlined } from '@ant-design/icons';
+import { CheckOutlined, CloseOutlined, StarOutlined } from '@ant-design/icons';
 import { Product } from '@/types/product';
 import { CakeCustomizationOption } from '@/types/customization';
 import { customizationApi } from '@/lib/services/api/customization.api';
@@ -253,7 +253,15 @@ export function CakeCustomizationSheet({
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className='shrink-0 flex items-center justify-center px-6 py-4 border-b border-gray-100 bg-white'>
+          <div className='relative shrink-0 flex items-center justify-center px-14 py-4 border-b border-gray-100 bg-white'>
+            <button
+              type='button'
+              onClick={onClose}
+              aria-label='Close'
+              className='absolute right-4 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700'
+            >
+              <CloseOutlined />
+            </button>
             <h3 className="font-['Epilogue'] font-bold text-gray-900 text-xl md:text-[28px] leading-tight text-center truncate">
               {cake.name}
             </h3>

@@ -4,10 +4,10 @@ import { useEffect, useState, useRef } from 'react';
 import {
   ArrowLeftOutlined,
   SearchOutlined,
-  UploadOutlined,
+  // UploadOutlined, // needed when the 'Upload your design' button is restored
 } from '@ant-design/icons';
 import Image from 'next/image';
-import Button from '@/components/common/Button';
+// import Button from '@/components/common/Button'; // needed when the 'Upload your design' button is restored
 import Link from 'next/link';
 import { CakeDetailSheet } from '@/components/library/CakeDetailSheet';
 import { CakeCustomizationSheet } from '@/components/library/CakeCustomizationSheet';
@@ -134,6 +134,7 @@ export default function LibraryPage() {
 
           {!isSearchOpen && (
             <div className='absolute right-6 flex items-center gap-1'>
+              {/* TODO: "Upload your design" button hidden for now
               <Button
                 href='/custom-cake'
                 className='py-1.5! px-3! text-xs! sm:text-sm! shadow-md! whitespace-nowrap hover:translate-y-0!'
@@ -143,6 +144,7 @@ export default function LibraryPage() {
                   Upload your design
                 </span>
               </Button>
+              */}
               <button
                 type='button'
                 onClick={() => setIsSearchOpen(true)}

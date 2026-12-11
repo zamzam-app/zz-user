@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import Image from 'next/image';
+import { CloseOutlined } from '@ant-design/icons';
 import { Product } from '@/types/product';
 
 interface CakeDetailSheetProps {
@@ -42,6 +43,14 @@ export function CakeDetailSheet({
         className='relative w-full bg-white rounded-t-3xl overflow-hidden shadow-2xl max-h-[85vh] flex flex-col'
         onClick={(e) => e.stopPropagation()}
       >
+        <button
+          type='button'
+          onClick={onClose}
+          aria-label='Close'
+          className='absolute right-4 top-3 z-10 rounded-full p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700'
+        >
+          <CloseOutlined />
+        </button>
         <div className='shrink-0 pt-3 pb-2 px-5 flex justify-center'>
           <div className='w-10 h-1 rounded-full bg-gray-300' aria-hidden />
         </div>
