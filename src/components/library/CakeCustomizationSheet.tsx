@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { CloseOutlined, StarOutlined } from '@ant-design/icons';
+import { CheckOutlined, StarOutlined } from '@ant-design/icons';
 import { Product } from '@/types/product';
 import { CakeCustomizationOption } from '@/types/customization';
 import { customizationApi } from '@/lib/services/api/customization.api';
@@ -16,6 +16,67 @@ interface CakeCustomizationSheetProps {
   isOpen: boolean;
   onClose: () => void;
   cake: Product | null;
+}
+
+interface OptionBoxProps {
+  label: string;
+  price?: number;
+  selected: boolean;
+  onClick: () => void;
+  role: 'radio' | 'checkbox';
+  large?: boolean;
+  showTick?: boolean;
+}
+
+function OptionBox({
+  label,
+  price,
+  selected,
+  onClick,
+  role,
+  large,
+  showTick,
+}: OptionBoxProps) {
+  return (
+    <button
+      type='button'
+      role={role}
+      aria-checked={selected}
+      onClick={onClick}
+      className={`relative flex min-w-0 flex-col items-center justify-center gap-1 rounded-[14px] border-[1.5px] px-3 py-2 leading-none font-['Epilogue'] font-semibold transition-all active:scale-[0.97] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#923a3a]/35 ${
+        large ? 'min-h-[72px] md:min-h-21' : 'min-h-14 md:min-h-16'
+      } ${
+        selected
+          ? 'border-[#6d2020] bg-[linear-gradient(135deg,#923a3a_0%,#6d2020_100%)] text-white! shadow-md'
+          : 'border-gray-200 bg-white text-gray-700 hover:border-[#c9a0a0] hover:bg-[#fffafa]'
+      }`}
+    >
+      {showTick && (
+        <span
+          aria-hidden
+          className={`absolute right-2 top-2 flex h-4.5 w-4.5 items-center justify-center rounded-md border-[1.5px] ${
+            selected ? 'border-white bg-white' : 'border-slate-300'
+          }`}
+        >
+          {selected && (
+            <CheckOutlined className='text-[10px] text-[#923a3a]!' />
+          )}
+        </span>
+      )}
+      <span
+        className={`max-w-full truncate whitespace-nowrap ${large ? 'text-2xl md:text-[33px]' : 'text-lg md:text-[25px]'}`}
+      >
+        {label}
+      </span>
+      {price !== undefined && price > 0 && (
+        <span
+          className={`max-w-full truncate whitespace-nowrap text-sm md:text-[17px] font-medium ${selected ? 'text-white/80!' : 'text-gray-500'}`}
+        >
+          + ₹{price}
+        </span>
+      )}
+    </button>
+  );
 }
 
 export function CakeCustomizationSheet({
@@ -157,72 +218,57 @@ export function CakeCustomizationSheet({
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className='shrink-0 flex items-center justify-between p-4 border-b border-gray-100 bg-white'>
-            <div className='flex items-center gap-3'>
-              {imageUrl && (
-                <div className='relative w-12 h-12 rounded-full overflow-hidden border border-gray-200'>
-                  <Image
-                    src={imageUrl}
-                    alt={cake.name}
-                    fill
-                    className='object-cover'
-                  />
-                </div>
-              )}
-              <h3 className="font-['Epilogue'] font-bold text-gray-900 text-lg truncate max-w-[200px]">
-                {cake.name}
-              </h3>
-            </div>
-            <button
-              onClick={onClose}
-              className='p-2 rounded-full bg-gray-50 text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition-colors'
-            >
-              <CloseOutlined />
-            </button>
+          <div className='shrink-0 flex items-center justify-center px-6 py-4 border-b border-gray-100 bg-white'>
+            <h3 className="font-['Epilogue'] font-bold text-gray-900 text-xl md:text-[28px] leading-tight text-center truncate">
+              {cake.name}
+            </h3>
           </div>
 
+          {/* Pinned cake photo */}
+          {imageUrl && (
+            <div className='shrink-0 bg-white px-6 py-3.5 border-b border-gray-100 shadow-[0_6px_12px_-8px_rgba(0,0,0,0.2)] z-10'>
+              <div className='relative h-[18vh] md:h-[23vh] w-full rounded-[18px] overflow-hidden shadow-sm'>
+                <Image
+                  src={imageUrl}
+                  alt={cake.name}
+                  fill
+                  className='object-cover'
+                  sizes='(max-width: 768px) 100vw, 680px'
+                />
+              </div>
+            </div>
+          )}
+
           {/* Content */}
-          <div className='p-6 overflow-y-auto flex-1 min-h-0 space-y-8 bg-gray-50/50 pb-32'>
+          <div className='p-6 overflow-y-auto flex-1 min-h-0 space-y-8 bg-gray-50/50 pb-32 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
             {/* Section 1: Choose Weight */}
             {cake.pricing && cake.pricing.length > 0 && (
               <div className='space-y-4'>
-                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-lg flex justify-between">
+                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-lg md:text-2xl flex justify-between">
                   <span>
                     Choose Weight{' '}
-                    <span className='text-red-500 text-sm'>*</span>
+                    <span className='text-red-500 text-sm md:text-base'>*</span>
                   </span>
-                  <span className='text-xs font-normal text-gray-500 bg-gray-100 px-2 py-1 rounded'>
+                  <span className='text-xs md:text-base font-normal text-gray-500 bg-gray-100 px-2 py-1 rounded'>
                     Required
                   </span>
                 </h4>
-                <div className='space-y-0 bg-white rounded-2xl border border-gray-200 overflow-hidden'>
-                  {cake.pricing.map((row, index) => {
-                    const isSelected = selectedWeightIndex === index;
-                    return (
-                      <label
-                        key={index}
-                        className={`flex items-center justify-between p-4 cursor-pointer transition-colors ${index !== cake.pricing.length - 1 ? 'border-b border-gray-100' : ''} ${isSelected ? 'bg-red-50/30' : 'hover:bg-gray-50'}`}
-                      >
-                        <div className='flex items-center gap-3'>
-                          <input
-                            type='radio'
-                            name='cake-weight'
-                            checked={isSelected}
-                            onChange={() => setSelectedWeightIndex(index)}
-                            className='w-5 h-5 accent-[#923a3a]'
-                          />
-                          <span
-                            className={`font-['Epilogue'] text-base ${isSelected ? 'font-semibold text-gray-900' : 'text-gray-700'}`}
-                          >
-                            {row.quantityValue} {row.quantityUnit}
-                          </span>
-                        </div>
-                        <span className="font-['Epilogue'] text-base font-medium text-gray-900">
-                          ₹{row.amount}
-                        </span>
-                      </label>
-                    );
-                  })}
+                <div
+                  role='radiogroup'
+                  aria-label='Choose weight'
+                  className='grid grid-cols-2 gap-3'
+                >
+                  {cake.pricing.map((row, index) => (
+                    <OptionBox
+                      key={index}
+                      role='radio'
+                      large
+                      label={`${row.quantityValue} ${row.quantityUnit}`}
+                      price={row.amount}
+                      selected={selectedWeightIndex === index}
+                      onClick={() => setSelectedWeightIndex(index)}
+                    />
+                  ))}
                 </div>
               </div>
             )}
@@ -237,49 +283,34 @@ export function CakeCustomizationSheet({
             {/* Section 2: Choose Flavour */}
             {!isLoadingOptions && optionsData.flavors.length > 0 && (
               <div className='space-y-4'>
-                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-lg flex justify-between">
+                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-lg md:text-2xl flex justify-between">
                   <span>Choose Flavour</span>
-                  <span className='text-xs font-normal text-gray-400'>
+                  <span className='text-xs md:text-base font-normal text-gray-400'>
                     Optional
                   </span>
                 </h4>
-                <div className='space-y-0 bg-white rounded-2xl border border-gray-200 overflow-hidden'>
-                  {optionsData.flavors.map((flavorOpt, index) => {
-                    const isSelected = selectedFlavor === flavorOpt.name;
-                    return (
-                      <label
-                        key={flavorOpt._id || flavorOpt.name}
-                        className={`flex items-center justify-between p-4 cursor-pointer transition-colors ${index !== optionsData.flavors.length - 1 ? 'border-b border-gray-100' : ''} ${isSelected ? 'bg-red-50/30' : 'hover:bg-gray-50'}`}
-                      >
-                        <div className='flex items-center gap-3'>
-                          <input
-                            type='radio'
-                            name='cake-flavor'
-                            checked={isSelected}
-                            onChange={() => setSelectedFlavor(flavorOpt.name)}
-                            onClick={(e) => {
-                              // Allow deselection for optional fields
-                              if (isSelected) {
-                                e.preventDefault();
-                                setSelectedFlavor('');
-                              }
-                            }}
-                            className='w-5 h-5 accent-[#923a3a]'
-                          />
-                          <span
-                            className={`font-['Epilogue'] text-base ${isSelected ? 'font-semibold text-gray-900' : 'text-gray-700'}`}
-                          >
-                            {flavorOpt.name}
-                          </span>
-                        </div>
-                        {flavorOpt.price > 0 && (
-                          <span className="font-['Epilogue'] text-sm text-gray-500">
-                            + ₹{flavorOpt.price}
-                          </span>
-                        )}
-                      </label>
-                    );
-                  })}
+                <div
+                  role='radiogroup'
+                  aria-label='Choose flavour'
+                  className='grid grid-cols-2 md:grid-cols-3 gap-3'
+                >
+                  {optionsData.flavors.map((flavorOpt) => (
+                    <OptionBox
+                      key={flavorOpt._id || flavorOpt.name}
+                      role='radio'
+                      label={flavorOpt.name}
+                      price={flavorOpt.price}
+                      selected={selectedFlavor === flavorOpt.name}
+                      onClick={() =>
+                        // Tap again to deselect (optional field)
+                        setSelectedFlavor(
+                          selectedFlavor === flavorOpt.name
+                            ? ''
+                            : flavorOpt.name
+                        )
+                      }
+                    />
+                  ))}
                 </div>
               </div>
             )}
@@ -287,49 +318,32 @@ export function CakeCustomizationSheet({
             {/* Section 3: Cake Shape */}
             {!isLoadingOptions && optionsData.shapes.length > 0 && (
               <div className='space-y-4'>
-                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-lg flex justify-between">
+                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-lg md:text-2xl flex justify-between">
                   <span>Cake Shape</span>
-                  <span className='text-xs font-normal text-gray-400'>
+                  <span className='text-xs md:text-base font-normal text-gray-400'>
                     Optional
                   </span>
                 </h4>
-                <div className='space-y-0 bg-white rounded-2xl border border-gray-200 overflow-hidden'>
-                  {optionsData.shapes.map((shapeOpt, index) => {
-                    const isSelected = selectedShape === shapeOpt.name;
-                    return (
-                      <label
-                        key={shapeOpt._id || shapeOpt.name}
-                        className={`flex items-center justify-between p-4 cursor-pointer transition-colors ${index !== optionsData.shapes.length - 1 ? 'border-b border-gray-100' : ''} ${isSelected ? 'bg-red-50/30' : 'hover:bg-gray-50'}`}
-                      >
-                        <div className='flex items-center gap-3'>
-                          <input
-                            type='radio'
-                            name='cake-shape'
-                            checked={isSelected}
-                            onChange={() => setSelectedShape(shapeOpt.name)}
-                            onClick={(e) => {
-                              // Allow deselection for optional fields
-                              if (isSelected) {
-                                e.preventDefault();
-                                setSelectedShape('');
-                              }
-                            }}
-                            className='w-5 h-5 accent-[#923a3a]'
-                          />
-                          <span
-                            className={`font-['Epilogue'] text-base ${isSelected ? 'font-semibold text-gray-900' : 'text-gray-700'}`}
-                          >
-                            {shapeOpt.name}
-                          </span>
-                        </div>
-                        {shapeOpt.price > 0 && (
-                          <span className="font-['Epilogue'] text-sm text-gray-500">
-                            + ₹{shapeOpt.price}
-                          </span>
-                        )}
-                      </label>
-                    );
-                  })}
+                <div
+                  role='radiogroup'
+                  aria-label='Cake shape'
+                  className='grid grid-cols-2 md:grid-cols-3 gap-3'
+                >
+                  {optionsData.shapes.map((shapeOpt) => (
+                    <OptionBox
+                      key={shapeOpt._id || shapeOpt.name}
+                      role='radio'
+                      label={shapeOpt.name}
+                      price={shapeOpt.price}
+                      selected={selectedShape === shapeOpt.name}
+                      onClick={() =>
+                        // Tap again to deselect (optional field)
+                        setSelectedShape(
+                          selectedShape === shapeOpt.name ? '' : shapeOpt.name
+                        )
+                      }
+                    />
+                  ))}
                 </div>
               </div>
             )}
@@ -337,45 +351,26 @@ export function CakeCustomizationSheet({
             {/* Section 4: Decorations */}
             {!isLoadingOptions && optionsData.decorations.length > 0 && (
               <div className='space-y-4'>
-                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-lg flex justify-between">
+                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-lg md:text-2xl flex justify-between">
                   <span>Decorations</span>
-                  <span className='text-xs font-normal text-gray-400'>
+                  <span className='text-xs md:text-base font-normal text-gray-400'>
                     Optional
                   </span>
                 </h4>
-                <div className='space-y-0 bg-white rounded-2xl border border-gray-200 overflow-hidden'>
-                  {optionsData.decorations.map((decorationOpt, index) => {
-                    const isSelected = selectedDecorations.includes(
-                      decorationOpt.name
-                    );
-                    return (
-                      <label
-                        key={decorationOpt._id || decorationOpt.name}
-                        className={`flex items-center justify-between p-4 cursor-pointer transition-colors ${index !== optionsData.decorations.length - 1 ? 'border-b border-gray-100' : ''} ${isSelected ? 'bg-red-50/30' : 'hover:bg-gray-50'}`}
-                      >
-                        <div className='flex items-center gap-3'>
-                          <input
-                            type='checkbox'
-                            checked={isSelected}
-                            onChange={() =>
-                              toggleDecoration(decorationOpt.name)
-                            }
-                            className='w-5 h-5 accent-[#923a3a] rounded border-gray-300'
-                          />
-                          <span
-                            className={`font-['Epilogue'] text-base ${isSelected ? 'font-semibold text-gray-900' : 'text-gray-700'}`}
-                          >
-                            {decorationOpt.name}
-                          </span>
-                        </div>
-                        {decorationOpt.price > 0 && (
-                          <span className="font-['Epilogue'] text-sm text-gray-500">
-                            + ₹{decorationOpt.price}
-                          </span>
-                        )}
-                      </label>
-                    );
-                  })}
+                <div className='grid grid-cols-2 md:grid-cols-3 gap-3'>
+                  {optionsData.decorations.map((decorationOpt) => (
+                    <OptionBox
+                      key={decorationOpt._id || decorationOpt.name}
+                      role='checkbox'
+                      showTick
+                      label={decorationOpt.name}
+                      price={decorationOpt.price}
+                      selected={selectedDecorations.includes(
+                        decorationOpt.name
+                      )}
+                      onClick={() => toggleDecoration(decorationOpt.name)}
+                    />
+                  ))}
                 </div>
               </div>
             )}
@@ -383,7 +378,7 @@ export function CakeCustomizationSheet({
             {/* Additional Info */}
             <div className='space-y-4 pt-4 border-t border-gray-200'>
               <div className='space-y-2'>
-                <label className="block font-['Epilogue'] font-bold text-[#0D141C]">
+                <label className="block font-['Epilogue'] font-bold text-[#0D141C] text-base md:text-xl">
                   Cake Text
                 </label>
                 <input
@@ -391,11 +386,11 @@ export function CakeCustomizationSheet({
                   placeholder='Happy Birthday John!'
                   value={cakeText}
                   onChange={(e) => setCakeText(e.target.value)}
-                  className='w-full p-4 rounded-xl bg-white border border-gray-200 text-base focus:outline-none focus:ring-2 focus:ring-[#923a3a]/20'
+                  className='w-full p-4 rounded-xl bg-white border border-gray-200 text-base! md:text-2xl! focus:outline-none focus:ring-2 focus:ring-[#923a3a]/20'
                 />
               </div>
               <div className='space-y-2'>
-                <label className="block font-['Epilogue'] font-bold text-[#0D141C]">
+                <label className="block font-['Epilogue'] font-bold text-[#0D141C] text-base md:text-xl">
                   Additional Requests
                 </label>
                 <textarea
@@ -403,7 +398,7 @@ export function CakeCustomizationSheet({
                   placeholder='e.g., less sugar, specific color palette...'
                   value={additionalRequests}
                   onChange={(e) => setAdditionalRequests(e.target.value)}
-                  className='w-full p-4 rounded-xl bg-white border border-gray-200 text-base focus:outline-none focus:ring-2 focus:ring-[#923a3a]/20 resize-none'
+                  className='w-full p-4 rounded-xl bg-white border border-gray-200 text-base! md:text-2xl! focus:outline-none focus:ring-2 focus:ring-[#923a3a]/20 resize-none'
                 />
               </div>
             </div>
@@ -429,7 +424,7 @@ export function CakeCustomizationSheet({
               <button
                 onClick={handleOrder}
                 disabled={!isFormValid}
-                className={`flex-[2] flex items-center justify-between px-5 py-3 rounded-2xl transition-transform shadow-md ${
+                className={`flex-2 flex items-center justify-between px-5 py-3 rounded-2xl transition-transform shadow-md ${
                   isFormValid
                     ? 'bg-[linear-gradient(135deg,#923a3a_0%,#6d2020_100%)] text-white! active:scale-[0.98]'
                     : 'bg-gray-200 text-gray-400 cursor-not-allowed shadow-none'

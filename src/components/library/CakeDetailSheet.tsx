@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import Image from 'next/image';
-import { CloseOutlined } from '@ant-design/icons';
 import { Product } from '@/types/product';
 
 interface CakeDetailSheetProps {
@@ -43,15 +42,8 @@ export function CakeDetailSheet({
         className='relative w-full bg-white rounded-t-3xl overflow-hidden shadow-2xl max-h-[85vh] flex flex-col'
         onClick={(e) => e.stopPropagation()}
       >
-        <div className='shrink-0 pt-3 pb-2 px-5 relative flex justify-center'>
+        <div className='shrink-0 pt-3 pb-2 px-5 flex justify-center'>
           <div className='w-10 h-1 rounded-full bg-gray-300' aria-hidden />
-          <button
-            onClick={onClose}
-            aria-label='Close details'
-            className='absolute right-5 top-2 p-2 rounded-full bg-gray-50 text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition-colors'
-          >
-            <CloseOutlined />
-          </button>
         </div>
 
         <div className='p-6 overflow-y-auto flex-1 min-h-0 space-y-6'>
@@ -92,7 +84,7 @@ export function CakeDetailSheet({
             }}
             className="w-full py-4 rounded-2xl font-['Epilogue'] font-bold text-lg transition-transform shadow-md bg-[linear-gradient(135deg,#923a3a_0%,#6d2020_100%)] text-white! active:scale-[0.98]"
           >
-            ADD
+            CHOOSE OPTIONS
           </button>
         </div>
       </div>

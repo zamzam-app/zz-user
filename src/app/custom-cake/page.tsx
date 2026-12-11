@@ -24,7 +24,7 @@ import {
 } from '@/components/custom-cake';
 
 export default function CreateCakePage() {
-  const [activeTab, setActiveTab] = useState('upload');
+  const [activeTab] = useState('upload');
   const [selectedShape, setSelectedShape] = useState('round');
   const [captureImage, setCaptureImage] = useState<null | (() => string)>(null);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
@@ -165,7 +165,7 @@ export default function CreateCakePage() {
 
   return (
     <div className='min-h-screen '>
-      <CustomCakeHeader activeTab={activeTab} onTabChange={setActiveTab} />
+      <CustomCakeHeader />
 
       <div className='bg-white shadow-xl overflow-hidden border border-[#D4AF37]/10'>
         {activeTab === 'upload' && (
