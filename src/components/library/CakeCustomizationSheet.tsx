@@ -441,7 +441,7 @@ export function CakeCustomizationSheet({
 
           {/* Sticky Footer CTA */}
           <div className='absolute bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-[0_-4px_10px_rgba(0,0,0,0.05)] pb-[calc(1rem+env(safe-area-inset-bottom))]'>
-            <div className='flex items-center gap-3'>
+            <div className='flex items-stretch gap-3'>
               <button
                 onClick={() => setIsUserDetailsOpen(true)}
                 disabled={!isFormValid}
@@ -451,7 +451,7 @@ export function CakeCustomizationSheet({
                     : 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed'
                 }`}
               >
-                <span className="font-['Epilogue'] font-bold flex items-center gap-2">
+                <span className="font-['Epilogue'] font-bold flex items-center gap-2 text-base md:text-2xl">
                   <StarOutlined /> Visualise
                 </span>
               </button>
@@ -466,21 +466,21 @@ export function CakeCustomizationSheet({
                 }`}
               >
                 <div className='flex flex-col items-start'>
-                  <span className='text-xs opacity-80 uppercase tracking-wider font-semibold'>
+                  <span className='text-xs md:text-base opacity-80 uppercase tracking-wider font-semibold'>
                     Total
                   </span>
-                  <span className="font-['Epilogue'] font-bold text-lg">
+                  <span className="font-['Epilogue'] font-bold text-lg md:text-2xl">
                     ₹{totalPrice}
                   </span>
                 </div>
-                <div className="flex items-center font-['Epilogue'] font-bold text-base">
+                <div className="flex items-center font-['Epilogue'] font-bold text-base md:text-2xl">
                   Order on
                   <Image
                     src='/zz-logo.png'
                     alt='Zam Zam Logo'
                     width={60}
                     height={60}
-                    className='object-contain rounded'
+                    className='object-contain rounded md:w-20 md:h-20'
                   />
                 </div>
               </button>
