@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { CheckOutlined, CloseOutlined, StarOutlined } from '@ant-design/icons';
+import { CheckOutlined, StarOutlined } from '@ant-design/icons';
 import { Product } from '@/types/product';
 import { CakeCustomizationOption } from '@/types/customization';
 import { customizationApi } from '@/lib/services/api/customization.api';
@@ -44,7 +44,7 @@ function OptionBox({
       aria-checked={selected}
       onClick={onClick}
       className={`relative flex min-w-0 flex-col items-center justify-center gap-1 rounded-[14px] border-[1.5px] px-3 py-2 leading-none font-['Epilogue'] font-semibold transition-all active:scale-[0.97] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#923a3a]/35 ${
-        large ? 'min-h-21' : 'min-h-16'
+        large ? 'min-h-[72px] md:min-h-21' : 'min-h-14 md:min-h-16'
       } ${
         selected
           ? 'border-[#6d2020] bg-[linear-gradient(135deg,#923a3a_0%,#6d2020_100%)] text-white! shadow-md'
@@ -64,13 +64,13 @@ function OptionBox({
         </span>
       )}
       <span
-        className={`max-w-full truncate whitespace-nowrap ${large ? 'text-[33px]' : 'text-[25px]'}`}
+        className={`max-w-full truncate whitespace-nowrap ${large ? 'text-2xl md:text-[33px]' : 'text-lg md:text-[25px]'}`}
       >
         {label}
       </span>
       {price !== undefined && price > 0 && (
         <span
-          className={`max-w-full truncate whitespace-nowrap text-[17px] font-medium ${selected ? 'text-white/80!' : 'text-gray-500'}`}
+          className={`max-w-full truncate whitespace-nowrap text-sm md:text-[17px] font-medium ${selected ? 'text-white/80!' : 'text-gray-500'}`}
         >
           + ₹{price}
         </span>
@@ -218,22 +218,16 @@ export function CakeCustomizationSheet({
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className='shrink-0 flex items-center justify-between p-4 border-b border-gray-100 bg-white'>
-            <h3 className="font-['Epilogue'] font-bold text-gray-900 text-xl truncate">
+          <div className='shrink-0 flex items-center justify-center px-6 py-4 border-b border-gray-100 bg-white'>
+            <h3 className="font-['Epilogue'] font-bold text-gray-900 text-xl md:text-[28px] leading-tight text-center truncate">
               {cake.name}
             </h3>
-            <button
-              onClick={onClose}
-              className='p-2 rounded-full bg-gray-50 text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition-colors'
-            >
-              <CloseOutlined />
-            </button>
           </div>
 
           {/* Pinned cake photo */}
           {imageUrl && (
             <div className='shrink-0 bg-white px-6 py-3.5 border-b border-gray-100 shadow-[0_6px_12px_-8px_rgba(0,0,0,0.2)] z-10'>
-              <div className='relative h-[23vh] w-full rounded-[18px] overflow-hidden shadow-sm'>
+              <div className='relative h-[18vh] md:h-[23vh] w-full rounded-[18px] overflow-hidden shadow-sm'>
                 <Image
                   src={imageUrl}
                   alt={cake.name}
@@ -250,12 +244,12 @@ export function CakeCustomizationSheet({
             {/* Section 1: Choose Weight */}
             {cake.pricing && cake.pricing.length > 0 && (
               <div className='space-y-4'>
-                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-2xl flex justify-between">
+                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-lg md:text-2xl flex justify-between">
                   <span>
                     Choose Weight{' '}
-                    <span className='text-red-500 text-base'>*</span>
+                    <span className='text-red-500 text-sm md:text-base'>*</span>
                   </span>
-                  <span className='text-base font-normal text-gray-500 bg-gray-100 px-2 py-1 rounded'>
+                  <span className='text-xs md:text-base font-normal text-gray-500 bg-gray-100 px-2 py-1 rounded'>
                     Required
                   </span>
                 </h4>
@@ -289,16 +283,16 @@ export function CakeCustomizationSheet({
             {/* Section 2: Choose Flavour */}
             {!isLoadingOptions && optionsData.flavors.length > 0 && (
               <div className='space-y-4'>
-                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-2xl flex justify-between">
+                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-lg md:text-2xl flex justify-between">
                   <span>Choose Flavour</span>
-                  <span className='text-base font-normal text-gray-400'>
+                  <span className='text-xs md:text-base font-normal text-gray-400'>
                     Optional
                   </span>
                 </h4>
                 <div
                   role='radiogroup'
                   aria-label='Choose flavour'
-                  className='grid grid-cols-3 gap-3'
+                  className='grid grid-cols-2 md:grid-cols-3 gap-3'
                 >
                   {optionsData.flavors.map((flavorOpt) => (
                     <OptionBox
@@ -324,16 +318,16 @@ export function CakeCustomizationSheet({
             {/* Section 3: Cake Shape */}
             {!isLoadingOptions && optionsData.shapes.length > 0 && (
               <div className='space-y-4'>
-                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-2xl flex justify-between">
+                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-lg md:text-2xl flex justify-between">
                   <span>Cake Shape</span>
-                  <span className='text-base font-normal text-gray-400'>
+                  <span className='text-xs md:text-base font-normal text-gray-400'>
                     Optional
                   </span>
                 </h4>
                 <div
                   role='radiogroup'
                   aria-label='Cake shape'
-                  className='grid grid-cols-3 gap-3'
+                  className='grid grid-cols-2 md:grid-cols-3 gap-3'
                 >
                   {optionsData.shapes.map((shapeOpt) => (
                     <OptionBox
@@ -357,13 +351,13 @@ export function CakeCustomizationSheet({
             {/* Section 4: Decorations */}
             {!isLoadingOptions && optionsData.decorations.length > 0 && (
               <div className='space-y-4'>
-                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-2xl flex justify-between">
+                <h4 className="font-['Epilogue'] font-bold text-[#0D141C] text-lg md:text-2xl flex justify-between">
                   <span>Decorations</span>
-                  <span className='text-base font-normal text-gray-400'>
+                  <span className='text-xs md:text-base font-normal text-gray-400'>
                     Optional
                   </span>
                 </h4>
-                <div className='grid grid-cols-3 gap-3'>
+                <div className='grid grid-cols-2 md:grid-cols-3 gap-3'>
                   {optionsData.decorations.map((decorationOpt) => (
                     <OptionBox
                       key={decorationOpt._id || decorationOpt.name}
@@ -384,7 +378,7 @@ export function CakeCustomizationSheet({
             {/* Additional Info */}
             <div className='space-y-4 pt-4 border-t border-gray-200'>
               <div className='space-y-2'>
-                <label className="block font-['Epilogue'] font-bold text-[#0D141C] text-xl">
+                <label className="block font-['Epilogue'] font-bold text-[#0D141C] text-base md:text-xl">
                   Cake Text
                 </label>
                 <input
@@ -392,11 +386,11 @@ export function CakeCustomizationSheet({
                   placeholder='Happy Birthday John!'
                   value={cakeText}
                   onChange={(e) => setCakeText(e.target.value)}
-                  className='w-full p-4 rounded-xl bg-white border border-gray-200 text-2xl! focus:outline-none focus:ring-2 focus:ring-[#923a3a]/20'
+                  className='w-full p-4 rounded-xl bg-white border border-gray-200 text-base! md:text-2xl! focus:outline-none focus:ring-2 focus:ring-[#923a3a]/20'
                 />
               </div>
               <div className='space-y-2'>
-                <label className="block font-['Epilogue'] font-bold text-[#0D141C] text-xl">
+                <label className="block font-['Epilogue'] font-bold text-[#0D141C] text-base md:text-xl">
                   Additional Requests
                 </label>
                 <textarea
@@ -404,7 +398,7 @@ export function CakeCustomizationSheet({
                   placeholder='e.g., less sugar, specific color palette...'
                   value={additionalRequests}
                   onChange={(e) => setAdditionalRequests(e.target.value)}
-                  className='w-full p-4 rounded-xl bg-white border border-gray-200 text-2xl! focus:outline-none focus:ring-2 focus:ring-[#923a3a]/20 resize-none'
+                  className='w-full p-4 rounded-xl bg-white border border-gray-200 text-base! md:text-2xl! focus:outline-none focus:ring-2 focus:ring-[#923a3a]/20 resize-none'
                 />
               </div>
             </div>

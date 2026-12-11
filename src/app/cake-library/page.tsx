@@ -138,8 +138,10 @@ export default function LibraryPage() {
                 href='/custom-cake'
                 className='py-1.5! px-3! text-xs! sm:text-sm! shadow-md! whitespace-nowrap hover:translate-y-0!'
               >
-                <UploadOutlined className='mr-1.5' />
-                Upload your design
+                <UploadOutlined className='text-base sm:mr-1.5 sm:text-sm' />
+                <span className='sr-only sm:not-sr-only'>
+                  Upload your design
+                </span>
               </Button>
               <button
                 type='button'
