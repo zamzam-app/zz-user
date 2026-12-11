@@ -101,10 +101,6 @@ export default function ReviewFormPage() {
   const [complaintReason, setComplaintReason] = useState<string | null>(null);
   const [wasComplaint, setWasComplaint] = useState(false);
 
-  useEffect(() => {
-    form.setFieldValue('dob', dayjs().startOf('day'));
-  }, [form]);
-
   const {
     data: outletData,
     isLoading,
@@ -122,6 +118,18 @@ export default function ReviewFormPage() {
         : null,
     [outletData]
   );
+
+  // The form instance is only connected once <Form> renders, so wait for it
+  // before touching field values (avoids the useForm "not connected" warning).
+  const isFormRendered =
+    !!formData && formData.isActive && !formData.isDeleted && !showSuccess;
+
+  useEffect(() => {
+    if (!isFormRendered) return;
+    if (!form.getFieldValue('dob')) {
+      form.setFieldValue('dob', dayjs().startOf('day'));
+    }
+  }, [form, isFormRendered]);
 
   const targetQuestionId = useMemo(() => {
     if (!formData) return undefined;
