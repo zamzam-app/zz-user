@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { App, ConfigProvider } from 'antd';
@@ -13,6 +13,13 @@ const inter = Inter({ subsets: ['latin'] });
 export const metadata: Metadata = {
   title: 'Zam Zam',
   description: 'Zam Zam Web App',
+  applicationName: 'Zam Zam',
+  appleWebApp: { capable: true, title: 'Zam Zam', statusBarStyle: 'default' },
+  icons: { apple: '/apple-touch-icon.png' },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#1B56CC',
 };
 
 export default function RootLayout({
