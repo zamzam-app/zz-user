@@ -448,8 +448,8 @@ export function CakeCustomizationSheet({
                   className='w-full p-4 rounded-xl bg-white border border-gray-200 text-base! md:text-2xl! focus:outline-none focus:ring-2 focus:ring-[#923a3a]/20 resize-none'
                 />
                 <p className="font-['Epilogue'] text-xs md:text-base text-gray-500">
-                  we don&apos;t create figures, humans, animals, super heros
-                  etc.
+                  Note: we don&apos;t create figures, humans, animals, super
+                  heros etc.
                 </p>
               </div>
             </div>
