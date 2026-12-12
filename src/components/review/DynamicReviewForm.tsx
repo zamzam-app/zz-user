@@ -214,6 +214,7 @@ export function DynamicReviewForm({
           >
             <Input
               placeholder='Enter your phone number'
+              autoComplete='off'
               prefix={
                 <span className='text-[#4A6D5F] font-medium mr-1'>+91</span>
               }

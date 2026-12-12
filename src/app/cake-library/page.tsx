@@ -4,10 +4,10 @@ import { useEffect, useState, useRef } from 'react';
 import {
   ArrowLeftOutlined,
   SearchOutlined,
-  UploadOutlined,
+  // UploadOutlined, // needed when the 'Upload your design' button is restored
 } from '@ant-design/icons';
 import Image from 'next/image';
-import Button from '@/components/common/Button';
+// import Button from '@/components/common/Button'; // needed when the 'Upload your design' button is restored
 import Link from 'next/link';
 import { CakeDetailSheet } from '@/components/library/CakeDetailSheet';
 import { CakeCustomizationSheet } from '@/components/library/CakeCustomizationSheet';
@@ -70,6 +70,11 @@ export default function LibraryPage() {
         (cake.description?.toLowerCase().includes(q) ?? false)
       );
     });
+
+  const openDetails = (cake: Product) => {
+    setSelectedCake(cake);
+    setIsDetailSheetOpen(true);
+  };
 
   const hasEmptyCategory = categories.some(
     (cat) =>
@@ -134,6 +139,7 @@ export default function LibraryPage() {
 
           {!isSearchOpen && (
             <div className='absolute right-6 flex items-center gap-1'>
+              {/* TODO: "Upload your design" button hidden for now
               <Button
                 href='/custom-cake'
                 className='py-1.5! px-3! text-xs! sm:text-sm! shadow-md! whitespace-nowrap hover:translate-y-0!'
@@ -143,6 +149,7 @@ export default function LibraryPage() {
                   Upload your design
                 </span>
               </Button>
+              */}
               <button
                 type='button'
                 onClick={() => setIsSearchOpen(true)}
@@ -203,29 +210,13 @@ export default function LibraryPage() {
           </p>
         ) : (
           filteredCakes.map((cake) => (
-            <div
+            <CakeItem
               key={cake._id}
-              role='button'
-              tabIndex={0}
-              onClick={() => {
-                setSelectedCake(cake);
-                setIsDetailSheetOpen(true);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setSelectedCake(cake);
-                  setIsDetailSheetOpen(true);
-                }
-              }}
-              className='text-black! no-underline hover:text-black! cursor-pointer'
-            >
-              <CakeItem
-                image={cake.images?.[0]}
-                name={cake.name}
-                price={getProductPriceLabel(cake)}
-              />
-            </div>
+              image={cake.images?.[0]}
+              name={cake.name}
+              price={getProductPriceLabel(cake)}
+              onOpen={() => openDetails(cake)}
+            />
           ))
         )}
       </div>
@@ -251,14 +242,28 @@ function CakeItem({
   image,
   name,
   price,
+  onOpen,
 }: {
   image: string | undefined;
   name: string;
   price: string;
+  onOpen: () => void;
 }) {
   return (
-    <div className='flex flex-col gap-2 cursor-pointer'>
-      <div className='relative aspect-4/5 rounded-4xl overflow-hidden'>
+    <div className='flex flex-col gap-2'>
+      <div
+        role='button'
+        tabIndex={0}
+        aria-label={`View ${name}`}
+        onClick={onOpen}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onOpen();
+          }
+        }}
+        className='relative aspect-4/5 rounded-4xl overflow-hidden cursor-pointer'
+      >
         {image && (
           <Image
             src={image}
@@ -271,13 +276,25 @@ function CakeItem({
         )}
       </div>
 
-      <h3 className="font-['Epilogue'] font-bold text-sm text-black!">
-        {name}
-      </h3>
+      <div className='flex items-center justify-between gap-2'>
+        <div onClick={onOpen} className='min-w-0 flex-1 cursor-pointer'>
+          <h3 className="font-['Epilogue'] font-bold text-sm text-black! wrap-break-word">
+            {name}
+          </h3>
+          <p className="font-['Epilogue'] text-[#923a3a] font-semibold text-sm">
+            {price}
+          </p>
+        </div>
 
-      <p className="font-['Epilogue'] text-[#923a3a] font-semibold text-sm">
-        {price}
-      </p>
+        <button
+          type='button'
+          onClick={onOpen}
+          aria-label={`Order ${name} now`}
+          className="shrink-0 whitespace-nowrap px-2.5 py-2 rounded-xl border border-[#923a3a] bg-white font-['Epilogue'] font-bold text-xs text-[#923a3a] transition-transform hover:bg-[#fffafa] active:scale-[0.98]"
+        >
+          Order Now
+        </button>
+      </div>
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from 'react';
 import { Input, message } from 'antd';
+import { CloseOutlined } from '@ant-design/icons';
 import type { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
 import { DateWheelPicker } from '@/components/common/DateWheelPicker';
@@ -9,41 +10,16 @@ import { OtpStep } from '@/components/review/OtpStep';
 import { authApi } from '@/lib/services/api/auth.api';
 import { normalizeToE164IndianPhone } from '@/lib/utils/phone';
 
-const CAKE_USER_DETAILS_STORAGE_KEY = 'cakeUserDetails';
-
-export interface StoredCakeUserDetails {
+export interface CakeUserDetails {
   phone: string;
   dob: string | null;
   gender: string;
 }
 
-export function loadStoredCakeUserDetails(): Partial<StoredCakeUserDetails> {
-  if (typeof window === 'undefined') return {};
-  try {
-    const raw = localStorage.getItem(CAKE_USER_DETAILS_STORAGE_KEY);
-    if (!raw) return {};
-    return JSON.parse(raw) as Partial<StoredCakeUserDetails>;
-  } catch {
-    return {};
-  }
-}
-
-function saveStoredDetails(details: StoredCakeUserDetails) {
-  if (typeof window === 'undefined') return;
-  try {
-    localStorage.setItem(
-      CAKE_USER_DETAILS_STORAGE_KEY,
-      JSON.stringify(details)
-    );
-  } catch {
-    // ignore
-  }
-}
-
 interface CakeUserDetailsModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onConfirm: () => void;
+  onConfirm: (details: CakeUserDetails) => void;
 }
 
 const GENDER_OPTIONS = [
@@ -87,15 +63,7 @@ function getInitialFormState(): {
   dob: Dayjs | null;
   gender: string;
 } {
-  const stored = loadStoredCakeUserDetails();
-  return {
-    number: stored.phone ?? '',
-    dob:
-      stored.dob && dayjs(stored.dob).isValid()
-        ? dayjs(stored.dob)
-        : dayjs().startOf('day'),
-    gender: stored.gender ?? '',
-  };
+  return { number: '', dob: dayjs().startOf('day'), gender: '' };
 }
 
 export const CakeUserDetailsModal = ({
@@ -171,7 +139,7 @@ export const CakeUserDetailsModal = ({
   };
 
   const handleClose = () => {
-    setForm({ number: '', dob: dayjs().startOf('day'), gender: '' });
+    setForm(getInitialFormState());
     setOtpModalOpen(false);
     setOtp('');
     onClose();
@@ -197,14 +165,16 @@ export const CakeUserDetailsModal = ({
         otp,
         ...(dobIso && { dob: dobIso }),
       });
-      saveStoredDetails({
+      const details = {
         phone: phoneNumber,
         dob: dob?.isValid() ? dob.toISOString() : null,
         gender: gender || '',
-      });
+      };
+      // The modal stays mounted, so blank it for the next time it opens
+      setForm(getInitialFormState());
       setOtpModalOpen(false);
       setOtp('');
-      onConfirm();
+      onConfirm(details);
     } catch (err) {
       const { status, message: apiMessage } = getApiErrorInfo(err);
       if (status === 400) {
@@ -261,6 +231,14 @@ export const CakeUserDetailsModal = ({
         className='relative w-full bg-white rounded-t-3xl overflow-hidden shadow-2xl max-h-[70vh] flex flex-col'
         onClick={(e) => e.stopPropagation()}
       >
+        <button
+          type='button'
+          onClick={handleClose}
+          aria-label='Close'
+          className='absolute right-4 top-3 z-10 rounded-full p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700'
+        >
+          <CloseOutlined />
+        </button>
         <div className='shrink-0 pt-3 pb-2 px-5'>
           <div
             className='mx-auto w-10 h-1 rounded-full bg-gray-300'
@@ -282,6 +260,7 @@ export const CakeUserDetailsModal = ({
             <Input
               id='cake-user-number'
               type='tel'
+              autoComplete='off'
               inputMode='numeric'
               value={number}
               onChange={(e) => setNumber(e.target.value)}

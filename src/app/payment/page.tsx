@@ -153,7 +153,12 @@ function PaymentContent() {
                 label='Phone Number'
                 rules={[{ required: true }]}
               >
-                <Input size='large' placeholder='+91 98765 43210' prefix='📞' />
+                <Input
+                  size='large'
+                  placeholder='+91 98765 43210'
+                  prefix='📞'
+                  autoComplete='off'
+                />
               </Form.Item>
 
               <Divider />

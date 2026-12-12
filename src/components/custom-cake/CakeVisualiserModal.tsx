@@ -6,13 +6,14 @@ import {
 } from '@ant-design/icons';
 import Image from 'next/image';
 import { useImageUpload } from '@/lib/hooks/useImageUpload';
-import { loadStoredCakeUserDetails } from '@/components/cake/CakeUserDetailsModal';
+import type { CakeUserDetails } from '@/components/cake/CakeUserDetailsModal';
 import {
   buildWhatsAppUrl,
   getCakeWhatsAppPhoneNumber,
 } from '@/lib/utils/whatsapp';
 
 interface CakeVisualiserModalProps {
+  userDetails: CakeUserDetails | null;
   isOpen: boolean;
   onClose: () => void;
   cakeName: string;
@@ -30,6 +31,7 @@ interface CakeVisualiserModalProps {
 }
 
 export const CakeVisualiserModal = ({
+  userDetails,
   isOpen,
   onClose,
   cakeName,
@@ -127,12 +129,11 @@ export const CakeVisualiserModal = ({
           const imageUrl = await uploadToCustomCakes(file);
           setGeneratedImageUrl(imageUrl);
           const prompt = buildCustomCakePrompt();
-          const stored = loadStoredCakeUserDetails();
-          const phone = (stored.phone ?? '').trim();
-          const dob = stored.dob?.trim() || undefined;
+          const phone = (userDetails?.phone ?? '').trim();
+          const dob = userDetails?.dob?.trim() || undefined;
           const gender =
-            stored.gender === 'male' || stored.gender === 'female'
-              ? stored.gender
+            userDetails?.gender === 'male' || userDetails?.gender === 'female'
+              ? userDetails.gender
               : undefined;
           const customCakesUrl = `${process.env.NEXT_PUBLIC_BASE_URL || '/api'}/custom-cakes`;
           await fetch(customCakesUrl, {
@@ -170,6 +171,7 @@ export const CakeVisualiserModal = ({
     baseImageUrl,
     uploadToCustomCakes,
     buildCustomCakePrompt,
+    userDetails,
   ]);
 
   useEffect(() => {
