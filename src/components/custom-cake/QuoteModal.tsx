@@ -17,46 +17,6 @@ import { OtpStep } from '@/components/review/OtpStep';
 import { authApi } from '@/lib/services/api/auth.api';
 import { normalizeToE164IndianPhone } from '@/lib/utils/phone';
 
-const QUOTE_USER_DETAILS_STORAGE_KEY = 'quoteUserDetails';
-
-export interface StoredQuoteUserDetails {
-  name: string;
-  phone: string;
-  dob: string | null;
-}
-
-export function loadStoredQuoteUserDetails(): Partial<StoredQuoteUserDetails> {
-  if (typeof window === 'undefined') return {};
-  try {
-    const raw = localStorage.getItem(QUOTE_USER_DETAILS_STORAGE_KEY);
-    if (!raw) return {};
-    return JSON.parse(raw) as Partial<StoredQuoteUserDetails>;
-  } catch {
-    return {};
-  }
-}
-
-function saveStoredQuoteDetails(details: StoredQuoteUserDetails) {
-  if (typeof window === 'undefined') return;
-  try {
-    localStorage.setItem(
-      QUOTE_USER_DETAILS_STORAGE_KEY,
-      JSON.stringify(details)
-    );
-  } catch {
-    // ignore
-  }
-}
-
-function clearStoredQuoteDetails() {
-  if (typeof window === 'undefined') return;
-  try {
-    localStorage.removeItem(QUOTE_USER_DETAILS_STORAGE_KEY);
-  } catch {
-    // ignore
-  }
-}
-
 interface QuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -88,15 +48,7 @@ function getInitialFormState(): {
   phone: string;
   dob: Dayjs | null;
 } {
-  const stored = loadStoredQuoteUserDetails();
-  return {
-    name: stored.name ?? '',
-    phone: stored.phone ?? '',
-    dob:
-      stored.dob && dayjs(stored.dob).isValid()
-        ? dayjs(stored.dob)
-        : dayjs().startOf('day'),
-  };
+  return { name: '', phone: '', dob: dayjs().startOf('day') };
 }
 
 function getApiErrorInfo(error: unknown): {
@@ -224,11 +176,6 @@ export const QuoteModal = ({ isOpen, onClose, onConfirm }: QuoteModalProps) => {
         phone: phone.trim(),
         dob: dobIso,
       };
-      saveStoredQuoteDetails({
-        ...details,
-        dob: dob?.isValid() ? dob.toISOString() : null,
-      });
-
       const messageText = await onConfirm(details);
       const whatsappUrl = buildWhatsAppUrl(
         getCakeWhatsAppPhoneNumber(),
@@ -285,8 +232,7 @@ export const QuoteModal = ({ isOpen, onClose, onConfirm }: QuoteModalProps) => {
   };
 
   const handleClose = () => {
-    setForm({ name: '', phone: '', dob: dayjs().startOf('day') });
-    clearStoredQuoteDetails();
+    setForm(getInitialFormState());
     onClose();
   };
 
@@ -353,6 +299,7 @@ export const QuoteModal = ({ isOpen, onClose, onConfirm }: QuoteModalProps) => {
                 onChange={(e) => setPhone(e.target.value)}
                 className='rounded-lg h-12'
                 type='tel'
+                autoComplete='off'
                 inputMode='numeric'
               />
             </div>

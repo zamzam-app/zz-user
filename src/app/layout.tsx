@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import { App, ConfigProvider } from 'antd';
 import Providers from './query-providers';
+import ClearSavedUserDetails from '@/components/common/ClearSavedUserDetails';
 import 'antd/dist/reset.css';
 
 import { AuthProvider } from '@/lib/auth/context/AuthContext';
@@ -32,6 +33,7 @@ export default function RootLayout({
       <body className={`${inter.className} antialiased`}>
         <ConfigProvider theme={antdTheme}>
           <App>
+            <ClearSavedUserDetails />
             <Providers>
               <AuthProvider>{children}</AuthProvider>
             </Providers>
